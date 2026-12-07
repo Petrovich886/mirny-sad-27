@@ -161,7 +161,10 @@
     if (wipeBtn) {
       wipeBtn.addEventListener('click', function () {
         try { localStorage.removeItem(STORE_KEY); } catch (e) {}
-        wizard.querySelectorAll('input, textarea').forEach(function (f) { f.value = ''; });
+        wizard.reset();
+        wizard.querySelectorAll('[data-path-block]').forEach(function (b) { b.hidden = true; });
+        appealOut.forEach(function (el) { el.textContent = 'Дорогая Душа'; });
+        wizard.querySelectorAll('[data-sum]').forEach(function (el) { el.textContent = '—'; });
         wizard.querySelectorAll('[aria-pressed="true"]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
         state = {};
         showStep(0);

@@ -33,23 +33,29 @@
     var textEl = oracle.querySelector('.oracle__text');
     var idx = Math.floor(Math.random() * items.length);
     var autoTimer = null;
+    var fadeTimer = null;
+    var speakBtn = oracle.querySelector('[data-oracle-speak]');
+    function isSpeaking() { return speakBtn && speakBtn.getAttribute('aria-pressed') === 'true'; }
 
     function render(i, animate) {
+      clearTimeout(fadeTimer);
       var g = items[i];
       function apply() {
+        fadeTimer = null;
         titleEl.textContent = 'Зерно Истины №' + g.title;
         textEl.textContent = g.text;
         oracle.classList.remove('is-fading');
       }
       if (animate && !motionOff()) {
         oracle.classList.add('is-fading');
-        setTimeout(apply, motionOff() ? 0 : 700);
+        fadeTimer = setTimeout(apply, 700);
       } else {
         apply();
       }
     }
 
     function next() {
+      if (isSpeaking() && window.msSpeak) window.msSpeak('', speakBtn);
       idx = (idx + 1) % items.length;
       render(idx, true);
     }
@@ -67,6 +73,7 @@
     oracle.querySelectorAll('[data-oracle-speak]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         if (window.msSpeak) {
+          render(idx, false);
           var g = items[idx];
           window.msSpeak('Зерно Истины. ' + g.title + '. ' + g.text, btn);
         }
@@ -81,7 +88,8 @@
     function startAuto() {
       clearInterval(autoTimer);
       // спокойный темп: смена примерно раз в 26 секунд
-      autoTimer = setInterval(function () { if (!motionOff()) next(); }, 26000);
+      if (document.hidden) return;
+      autoTimer = setInterval(function () { if (!document.hidden && !isSpeaking()) next(); }, 26000);
     }
     if (autoBtn) {
       autoBtn.addEventListener('click', function () {
@@ -97,6 +105,10 @@
         }
       });
     }
+
+    document.addEventListener('ms27:motion', function () {
+      if (motionOff() && fadeTimer !== null) render(idx, false);
+    });
 
     // Пауза, если вкладка не видима — бережём внимание и ресурс
     document.addEventListener('visibilitychange', function () {
@@ -202,6 +214,7 @@
 
     // Бережное напоминание — строго по желанию и только пока открыта вкладка
     var remindBtn = cupola.querySelector('[data-cupola-remind]');
+    var remindTimer = null;
     if (remindBtn) {
       remindBtn.addEventListener('click', function () {
         var on = remindBtn.getAttribute('aria-pressed') === 'true';
@@ -209,9 +222,10 @@
         remindBtn.textContent = !on
           ? 'Напоминание включено на этой странице'
           : 'Включить мягкое напоминание';
+        clearTimeout(remindTimer);
         if (!on && window.msToast) {
           window.msToast('Через час страница тихо напомнит о единении — пока она открыта');
-          setTimeout(function () {
+          remindTimer = setTimeout(function () {
             if (remindBtn.getAttribute('aria-pressed') === 'true' && window.msToast) {
               window.msToast('Тихое напоминание: если хотите — минута единения с Семьёй');
             }

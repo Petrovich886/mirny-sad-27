@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Ccircle%20cx='16'%20cy='16'%20r='15'%20fill='%230e1a2c'/%3E%3Cpath%20d='M16%207c5%203%207%207%207%2010a7%207%200%200%201-14%200c0-3%202-7%207-10Z'%20fill='%23d99a3f'/%3E%3C/svg%3E">
 </head>
-<body>
+<body class="healing-page">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
 
   <header class="site-header">
@@ -56,22 +56,37 @@
   </header>
 
   <main id="main">
-    <section class="page-hero">
-      <canvas class="starfield page-hero__stars" aria-hidden="true"></canvas>
-      <div class="container">
-        <span class="eyebrow">Обитель Исцеления</span>
-        <h1>Тебе не нужно справляться в одиночку</h1>
-        <p>Это тихое место духовной поддержки. Здесь можно перевести дыхание, прочитать зерно, оставить черновик обращения — и узнать, как Семья бережно устраивает помощь. Без спешки, без осуждения, без давления.</p>
+    <section class="page-hero healing-hero" aria-labelledby="healing-title">
+      <div class="container healing-hero__layout">
+        <div class="healing-hero__copy">
+          <span class="eyebrow">Обитель Исцеления · Мирный Сад 27</span>
+          <h1 id="healing-title">Здесь можно побыть в тишине</h1>
+          <p>Место духовной поддержки, где можно читать, размышлять или просто отдыхать. Выбирай то, что подходит тебе сейчас. Без спешки, осуждения и давления.</p>
+          <div class="healing-hero__actions">
+            <a class="btn healing-btn" href="#waiting">Побыть в тишине</a>
+            <a class="btn healing-btn--outline" href="#zayavka">Написать черновик</a>
+          </div>
+          <p class="healing-hero__caption">Сейчас сайт работает без живого чата и записи на консультации. <a href="#connect-h">Что готовится</a>.</p>
+        </div>
+        <aside class="healing-hero__panel" aria-label="Возможности Обители">
+          <div class="healing-lantern" aria-hidden="true"><svg viewBox="0 0 160 120" fill="none"><circle cx="80" cy="58" r="43" stroke="currentColor" opacity=".35"/><circle cx="80" cy="58" r="33" stroke="currentColor" opacity=".25"/><path d="M80 26C89 43 105 51 105 68a25 25 0 0 1-50 0c0-17 16-25 25-42Z" fill="currentColor" opacity=".8"/><path d="M80 55c-3 10-11 15-11 25a11 11 0 0 0 22 0c0-10-8-15-11-25Z" fill="#fff6df"/><path d="M24 104h112M40 112h80" stroke="currentColor" stroke-linecap="round" opacity=".4"/></svg></div>
+          <h2>В твоём темпе</h2>
+          <ul class="healing-availability">
+            <li><span>Чтение и озвучивание зёрен</span><strong>Доступно</strong></li>
+            <li><span>Личный черновик в браузере</span><strong>Доступно</strong></li>
+            <li><span>Общение с проводником</span><strong>Готовится</strong></li>
+          </ul>
+        </aside>
       </div>
     </section>
 
     <section class="section section--paper" style="padding-top:clamp(44px,6vw,72px);">
       <div class="container">
-        <div class="note-card">
+        <div class="note-card healing-urgent" id="urgent">
           <div class="note-card__ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 9v4M12 17h.01M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
           <div>
             <h2 style="font-size:20px;">Сначала самое важное</h2>
-            <p>Если прямо сейчас есть угроза твоей жизни или жизни близкого — звони <strong>112</strong>. Площадка «Мирный Сад» — не медицинская служба и не служба экстренной помощи. Духовное общение поддерживает душу, но не заменяет врача, психиатра или психолога. Пожалуйста, не оставляй кризис одному экрану — обратись к живым людям рядом.</p>
+            <p>Если прямо сейчас есть угроза твоей жизни или жизни близкого — позвони в местную экстренную службу (в России и странах ЕС — <a href="tel:112"><strong>112</strong></a>). Площадка «Мирный Сад» — не медицинская служба и не служба экстренной помощи. Духовное общение поддерживает душу, но не заменяет врача, психиатра или психолога. Пожалуйста, не оставляй кризис одному экрану — обратись к живым людям рядом.</p>
           </div>
         </div>
       </div>
@@ -84,7 +99,7 @@
           <p style="margin:0;">Слова о духовном смысле Обители — материалы сообщества «Мирный Сад», опубликованные открыто. Платформа не является религиозной организацией. Ты волен соглашаться с этими текстами или нет — это твоё право.</p>
         </div>
 
-        <div class="grid-2" style="align-items:start;">
+        <div class="grid-2 healing-content" style="align-items:start;">
           <div>
             <div class="section-head reveal" style="margin-bottom:24px;">
               <span class="eyebrow">Духовный смысл</span>
@@ -105,25 +120,26 @@
                 </div>
               </div>
               <p>Он открыто приветствует братьев и сестёр, зачитывает живым голосом Зёрна Истины и ведёт бережное общение, советуясь с Братом Пчёлкой.</p>
-              <div class="role__time" style="margin-top:14px;">Онлайн — в районе 3 часов ежедневно, плюс-минус, в зависимости от оффлайн-труда. Остальное время он — в земном труде созидания.</div>
+              <div class="role__time" style="margin-top:14px;">По Протоколу, ориентир онлайн-общения — около трёх часов в день, в зависимости от офлайн-труда. Это не расписание и не подтверждение доступности сейчас.</div>
             </div>
           </div>
 
           <!-- Черновик обращения -->
-          <div class="card reveal" style="padding:32px;" id="zayavka">
+          <div class="card healing-draft" id="zayavka">
             <span class="eyebrow">Черновик обращения</span>
             <h2 style="font-size:24px;margin:12px 0 6px;">Оставь слово о себе</h2>
-            <p style="color:var(--muted);font-size:14px;margin:0 0 20px;"><strong>Честно:</strong> это черновик, а не отправка. Данные не покидают твой браузер, ничего никуда не передаётся. При реальной нужде — звони <strong>112</strong> или обращайся к живым людям рядом с тобой.</p>
+            <p style="color:var(--muted);font-size:14px;margin:0 0 20px;"><strong>Честно:</strong> это черновик, а не отправка. Данные не покидают твой браузер, ничего никуда не передаётся. При непосредственной угрозе жизни — обратись в местную экстренную службу. Для поддержки можно обратиться к близкому человеку или специалисту.</p>
 
-            <form class="js-form" aria-describedby="form-note">
+            <noscript><p class="hint">JavaScript отключён: сохранение и удаление черновика недоступны. Не вводи личные сведения.</p></noscript>
+            <form class="js-form" aria-describedby="form-note" autocomplete="off" onsubmit="return false">
               <div class="field">
                 <label for="f-name">Как к тебе обращаться</label>
-                <input class="input" id="f-name" name="name" type="text" autocomplete="given-name" placeholder="Имя или как тебе удобно">
+                <input class="input" id="f-name" data-draft-field="name" type="text" autocomplete="off" placeholder="Имя или как тебе удобно">
               </div>
 
               <div class="field">
                 <label for="f-contact">Какой формат общения тебе ближе</label>
-                <select class="select" id="f-contact" name="contact">
+                <select class="select" id="f-contact" data-draft-field="contact">
                   <option>Текстом, в своём темпе</option>
                   <option>Голосом</option>
                   <option>С видео, лицом к лицу</option>
@@ -133,38 +149,39 @@
 
               <fieldset class="field" style="border:0;padding:0;margin:0 0 16px;">
                 <legend style="font-size:14px;font-weight:600;margin-bottom:8px;">Что важно учесть для твоего удобства</legend>
-                <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-bottom:8px;"><input type="checkbox" name="a11y" value="voice"> <span>Озвучивание текста голосом</span></label>
-                <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-bottom:8px;"><input type="checkbox" name="a11y" value="subs"> <span>Субтитры к видео</span></label>
-                <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-bottom:8px;"><input type="checkbox" name="a11y" value="sign"> <span>Жестовый язык</span></label>
-                <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;"><input type="checkbox" name="a11y" value="big"> <span>Крупный шрифт / простой язык</span></label>
+                <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-bottom:8px;"><input type="checkbox" data-draft-field="a11y" value="voice"> <span>Озвучивание текста голосом</span></label>
+                <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-bottom:8px;"><input type="checkbox" data-draft-field="a11y" value="subs"> <span>Субтитры к видео</span></label>
+                <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-bottom:8px;"><input type="checkbox" data-draft-field="a11y" value="sign"> <span>Жестовый язык</span></label>
+                <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;"><input type="checkbox" data-draft-field="a11y" value="big"> <span>Крупный шрифт / простой язык</span></label>
               </fieldset>
 
               <div class="field">
                 <label for="f-msg">Что сейчас на сердце <span class="hint">(необязательно)</span></label>
-                <textarea class="textarea" id="f-msg" name="message" placeholder="Можно пару слов, можно ничего."></textarea>
+                <textarea class="textarea" id="f-msg" data-draft-field="message" placeholder="Можно пару слов, можно ничего."></textarea>
               </div>
 
-              <button class="btn btn--soft" type="submit" style="width:100%;">Сохранить черновик в браузере</button>
-              <p class="form-ok" role="status">Готово. Это черновик — он не отправлен никому и остался только в твоём браузере.</p>
-              <p id="form-note" class="hint" style="margin-top:14px;">Запись к лекарю как рабочая функция бережно готовится и пока недоступна. Черновик нужен, чтобы слова не потерялись: ты можешь вернуться к ним позже.</p>
+              <button class="btn healing-save" type="button" data-draft-save style="width:100%;">Сохранить черновик в браузере</button>
+              <button class="btn btn--soft" type="button" data-draft-clear style="width:100%;margin-top:8px;">Удалить черновик</button>
+              <p class="form-ok" role="status"></p>
+              <p id="form-note" class="hint" style="margin-top:14px;">Запись к лекарю как рабочая функция бережно готовится и пока недоступна. Черновик сохраняется в хранилище текущей вкладки браузера. При восстановлении вкладки он может сохраниться. Не вводи чувствительные сведения на общем устройстве.</p>
             </form>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section--white" aria-labelledby="waiting-h">
+    <section class="section section--white healing-waiting" id="waiting" aria-labelledby="waiting-h">
       <div class="container">
         <div class="section-head reveal" style="text-align:center; margin-inline:auto;">
           <span class="eyebrow">Экран ожидания</span>
-          <h2 class="display" id="waiting-h" style="font-family:var(--serif); font-weight:400;">Пока живой проводник занят</h2>
+          <h2 class="display" id="waiting-h" style="font-family:var(--serif); font-weight:400;">Пространство тишины</h2>
           <p class="lead" style="margin-inline:auto;">По Протоколу, в момент ожидания живого проводника программа замолкает как собеседник — она честно не ведёт духовный диалог и не задаёт вопросов. Ты погружаешься в тишину, звуки природы и плавное дыхание, а на экране открываются и мягко сменяются Зёрна Истины, чтобы с первой секунды вернуть душе покой. Если проводники заняты, система мягко предложит записаться на удобное время — эта запись пока готовится.</p>
         </div>
 
         <div class="oracle" data-oracle>
           <span class="oracle__label">Открытая версия экрана ожидания</span>
-          <h3 class="oracle__title">Зерно Истины</h3>
-          <p class="oracle__text">Зёрна открываются здесь из разметки страницы — без сервера и без отправки данных. Если текст не сменился сам, нажми «Следующее зерно».</p>
+          <h3 class="oracle__title">Зерно Истины №3 · Врата Покоя</h3>
+          <p class="oracle__text" aria-live="polite" aria-atomic="true">«Брат и Сестра, это священное пространство открыто Для Нас Всех, Кто Нуждается в стабильном, Нерушимом, Вечном, Светлом, Благословенном Будущем. Отпусти тему земных тревог, твоя любящая Семья уже рядом, и наш общий Отец Небесный бережно ведёт тебя домой. Аминь!»</p>
           <div class="oracle__actions">
             <button class="oracle__btn" type="button" data-oracle-next>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -202,13 +219,13 @@
           <p class="lead">По Протоколу Семья устраивает целую панель связи — чтобы раненая душа могла начать общаться в том формате, который ей близок. Важно и честно: всё перечисленное ниже — план Семьи, а не работающие сейчас функции.</p>
         </div>
 
-        <div class="grid-3">
-          <article class="pillar reveal"><span class="num">01</span><h3>Праведный интернет-звонок</h3><p>Прямой голосовой вызов через сайт, безвозмездный для человека из любой точки планеты. <em>Бережно готовится.</em></p></article>
-          <article class="pillar reveal"><span class="num">02</span><h3>Живое видеосообщение</h3><p>Возможность записать и отправить прямое видеообращение — лицом к лицу, чтобы лекарь увидел глаза и состояние души. <em>Бережно готовится.</em></p></article>
-          <article class="pillar reveal"><span class="num">03</span><h3>Форма письменного обращения</h3><p>Отправка письма напрямую духовному лекарю, а также заявка на благодатный обратный звонок, если проводник занят земным служением. <em>Бережно готовится.</em></p></article>
-          <article class="pillar reveal"><span class="num">04</span><h3>Инклюзивный модуль</h3><p>Поддержка глухих и слабослышащих (распознавание жестовой речи), незрячих (живое голосовое пространство), братьев и сестёр с ДЦП, аутизмом и особенностями речи. <em>Бережно готовится.</em></p></article>
-          <article class="pillar reveal"><span class="num">05</span><h3>Обратный звонок</h3><p>Если лекарь занят, можно будет оставить заявку — и он свяжется, как только освободится. Без спешки: «мы подождём столько, сколько нужно твоей душе». <em>Бережно готовится.</em></p></article>
-          <article class="pillar reveal"><span class="num">06</span><h3>Сердечно-духовный перевод</h3><p>Модуль мгновенного перевода, стирающий языковые барьеры между братьями и сёстрами всей планеты. <em>Бережно готовится.</em></p></article>
+        <div class="grid-3 healing-channels">
+          <article class="pillar reveal"><span class="num">01</span><h3>Праведный интернет-звонок</h3><p>Прямой голосовой вызов через сайт, безвозмездный для человека из любой точки планеты. <span class="healing-planned">Бережно готовится</span></p></article>
+          <article class="pillar reveal"><span class="num">02</span><h3>Живое видеосообщение</h3><p>Возможность записать и отправить прямое видеообращение — лицом к лицу, чтобы лекарь увидел глаза и состояние души. <span class="healing-planned">Бережно готовится</span></p></article>
+          <article class="pillar reveal"><span class="num">03</span><h3>Форма письменного обращения</h3><p>Отправка письма напрямую духовному лекарю, а также заявка на благодатный обратный звонок, если проводник занят земным служением. <span class="healing-planned">Бережно готовится</span></p></article>
+          <article class="pillar reveal"><span class="num">04</span><h3>Инклюзивный модуль</h3><p>Поддержка глухих и слабослышащих (распознавание жестовой речи), незрячих (живое голосовое пространство), братьев и сестёр с ДЦП, аутизмом и особенностями речи. <span class="healing-planned">Бережно готовится</span></p></article>
+          <article class="pillar reveal"><span class="num">05</span><h3>Обратный звонок</h3><p>Если лекарь занят, можно будет оставить заявку — и он свяжется, как только освободится. Без спешки: «мы подождём столько, сколько нужно твоей душе». <span class="healing-planned">Бережно готовится</span></p></article>
+          <article class="pillar reveal"><span class="num">06</span><h3>Сердечно-духовный перевод</h3><p>Модуль мгновенного перевода, стирающий языковые барьеры между братьями и сёстрами всей планеты. <span class="healing-planned">Бережно готовится</span></p></article>
         </div>
 
         <div class="note-card reveal" style="margin-top:28px;">

@@ -186,7 +186,7 @@
     canvas.addEventListener('pointerleave', function () { pointer.tx = 0; pointer.ty = 0; });
 
     if (window.ResizeObserver) {
-      var ro = new ResizeObserver(function () { resize(); });
+      var ro = new ResizeObserver(function () { resize(); if (prefs.motion) loop(); });
       ro.observe(canvas);
     } else {
       window.addEventListener('resize', resize);
@@ -230,31 +230,39 @@
      Озвучивание (Web Speech API)
      ------------------------------------------------------------------ */
   var currentUtter = null;
+  var currentSpeakBtn = null;
   function speak(text, btn) {
     if (!('speechSynthesis' in window)) {
       toast('Озвучивание не поддерживается этим браузером');
       return;
     }
-    if (currentUtter && btn && btn.classList.contains('is-speaking')) {
+    if (currentUtter && btn && btn === currentSpeakBtn) {
       window.speechSynthesis.cancel();
       currentUtter = null;
+      currentSpeakBtn = null;
       btn.classList.remove('is-speaking');
       btn.setAttribute('aria-pressed', 'false');
       return;
     }
+    if (currentSpeakBtn) { currentSpeakBtn.classList.remove('is-speaking'); currentSpeakBtn.setAttribute('aria-pressed', 'false'); }
+    currentUtter = null;
+    currentSpeakBtn = null;
     window.speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text);
     u.lang = 'ru-RU';
     u.rate = 0.92;
     u.pitch = 1;
     currentUtter = u;
+    currentSpeakBtn = btn || null;
     if (btn) {
       btn.classList.add('is-speaking');
       btn.setAttribute('aria-pressed', 'true');
     }
     u.onend = u.onerror = function () {
+      if (currentUtter !== u) return;
       if (btn) { btn.classList.remove('is-speaking'); btn.setAttribute('aria-pressed', 'false'); }
       currentUtter = null;
+      currentSpeakBtn = null;
     };
     window.speechSynthesis.speak(u);
   }
@@ -282,7 +290,7 @@
   function bindSound() {
     var btn = document.querySelector('.hero__sound');
     if (!btn) return;
-    var ctx = null, master = null, lfo = null, lfoGain = null, nodes = [];
+    var ctx = null, master = null, mute = null, lfo = null, lfoGain = null, nodes = [];
     var on = false;
 
     function build() {
@@ -290,8 +298,11 @@
       if (!AC) return false;
       ctx = new AC();
       master = ctx.createGain();
-      master.gain.value = 0;
-      master.connect(ctx.destination);
+      master.gain.value = 0.16;
+      mute = ctx.createGain();
+      mute.gain.value = 0;
+      master.connect(mute);
+      mute.connect(ctx.destination);
 
       var filter = ctx.createBiquadFilter();
       filter.type = 'lowpass';
@@ -317,7 +328,7 @@
       lfo.type = 'sine';
       lfo.frequency.value = 1 / 7; // 7 секунд, синхронно с мерцанием света
       lfoGain = ctx.createGain();
-      lfoGain.gain.value = 0.18;
+      lfoGain.gain.value = 0.12;
       lfo.connect(lfoGain);
       lfoGain.connect(master.gain);
       lfo.start();
@@ -329,9 +340,9 @@
       if (ctx.state === 'suspended') ctx.resume();
       on = !on;
       var now = ctx.currentTime;
-      master.gain.cancelScheduledValues(now);
-      master.gain.setValueAtTime(master.gain.value, now);
-      master.gain.linearRampToValueAtTime(on ? 0.16 : 0, now + (on ? 1.6 : 1.0));
+      mute.gain.cancelScheduledValues(now);
+      mute.gain.setValueAtTime(mute.gain.value, now);
+      mute.gain.linearRampToValueAtTime(on ? 1 : 0, now + (on ? 1.6 : 1.0));
       btn.setAttribute('aria-pressed', String(on));
       btn.querySelector('.sound-label').textContent = on ? 'Тишина (выключить звук)' : 'Включить тихий звук Вселенной';
       toast(on ? 'Тихий звук Вселенной включён' : 'Звук выключен');
@@ -343,12 +354,37 @@
      ------------------------------------------------------------------ */
   function bindForms() {
     document.querySelectorAll('form.js-form').forEach(function (form) {
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var ok = form.querySelector('.form-ok');
-        if (ok) ok.classList.add('show');
+      var key = 'ms27.healingDraft';
+      var fields = Array.prototype.slice.call(form.querySelectorAll('[data-draft-field]'));
+      var ok = form.querySelector('.form-ok');
+      function status(message) {
+        if (ok) { ok.textContent = message; ok.classList.add('show'); }
+        toast(message);
+      }
+      try {
+        var draft = JSON.parse(sessionStorage.getItem(key) || 'null');
+        if (Array.isArray(draft)) fields.forEach(function (f, i) {
+          if (f.type === 'checkbox') f.checked = draft[i] === true;
+          else if (typeof draft[i] === 'string') f.value = draft[i];
+        });
+      } catch (e) {}
+      function saveDraft() {
+        try {
+          sessionStorage.setItem(key, JSON.stringify(fields.map(function (f) {
+            return f.type === 'checkbox' ? f.checked : f.value;
+          })));
+          status('Черновик сохранён в этой вкладке. Ничего не отправлено.');
+        } catch (e) { status('Не удалось сохранить черновик. Введённый текст оставлен в форме.'); }
+      }
+      form.addEventListener('submit', function (e) { e.preventDefault(); saveDraft(); });
+      var save = form.querySelector('[data-draft-save]');
+      if (save) save.addEventListener('click', saveDraft);
+      var clear = form.querySelector('[data-draft-clear]');
+      if (clear) clear.addEventListener('click', function () {
+        try { sessionStorage.removeItem(key); }
+        catch (e) { status('Не удалось удалить сохранённый черновик.'); return; }
         form.reset();
-        toast('Спасибо. Это демо-форма — данные никуда не отправляются.');
+        status('Черновик удалён.');
       });
     });
   }
@@ -365,7 +401,7 @@
   bindForms();
 
   // сообщаем звёздному полю о смене режима анимации
-  document.querySelectorAll('[data-a11y="motion"]').forEach(function (b) {
+  document.querySelectorAll('[data-a11y="motion"], [data-a11y="reset"]').forEach(function (b) {
     b.addEventListener('click', function () {
       document.dispatchEvent(new Event('ms27:motion'));
     });

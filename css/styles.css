@@ -939,3 +939,135 @@ html.hc .testimony__body .prose p { color: #fff; }
 html.hc .oracle { background: #000; border-width: 2px; }
 html.hc .oracle__text { color: #fff; }
 html.hc .grain-full, html.hc .role, html.hc .deflist__item { border-width: 2px; }
+
+/* Доступность и прогрессивное улучшение */
+[hidden] { display: none !important; }
+.guide__form input { min-width: 0; }
+.guide__form input:focus-visible, .guide__form button:focus-visible, .guide-fab:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* ---------- Визуальная редакция: тихий сад ---------- */
+html:not(.hc) {
+  --paper: #f8f6ef;
+  --paper-2: #efece0;
+  --ink: #24352f;
+  --ink-body: #35483f;
+  --muted: #52635a;
+  --honey-deep: #82521d;
+  --sage: #8fae8a;
+  --line: rgba(38, 61, 48, .14);
+  --line-strong: rgba(38, 61, 48, .30);
+  --shadow-sm: 0 2px 4px rgba(28,48,38,.04), 0 12px 30px -18px rgba(28,48,38,.22);
+  --shadow-md: 0 4px 12px rgba(28,48,38,.06), 0 24px 52px -24px rgba(28,48,38,.3);
+}
+html:not(.hc) .site-header { background: rgba(248,246,239,.96); }
+html:not(.hc) .hero {
+  background: radial-gradient(ellipse at 76% 35%, #284e53 0%, transparent 57%),
+              radial-gradient(ellipse at 14% 5%, #263d52 0%, transparent 60%),
+              linear-gradient(155deg,#142b35,#081720 80%);
+}
+html:not(.hc) .hero__title { background: none; color: #fff8e9; -webkit-text-fill-color: currentColor; }
+.hero__title { font-family: var(--serif); font-weight: 400; line-height: 1.13; letter-spacing: -.025em; }
+.hero__sub { line-height: 1.75; }
+html:not(.hc) .hero__sub { color: #d4e2e1; }
+html:not(.hc) .hero__note, html:not(.hc) .figure__caption, html:not(.hc) .oracle__cap { color: #bccdce; }
+html:not(.hc) .page-hero { background: radial-gradient(ellipse at 85% 15%, #2c5051, transparent 55%), linear-gradient(145deg,#203842,#0b1924); }
+.page-hero h1 { font-family: var(--serif); font-weight: 400; line-height: 1.15; }
+html:not(.hc) .section--white { background: #fdfcf8; }
+html:not(.hc) .section--warm { background: linear-gradient(155deg,#f8f5eb,#e9eee5); }
+.section-head .lead { line-height: 1.75; }
+.card, .pillar, .grain, .grain-full, .deflist__item { overflow-wrap: anywhere; }
+.card p, .pillar p, .deflist__item p { font-size: 16px; line-height: 1.75; }
+html:not(.hc) .pillar { background: linear-gradient(155deg,#fffcf5,#f2eee1); }
+html:not(.hc) .card__ico { background: linear-gradient(145deg,#e5eddf,#f5e5c8); color: #405e48; }
+html:not(.hc) .grain-full { background: #fffefb; box-shadow: var(--shadow-sm); }
+.grain-full__body { max-width: 74ch; margin-inline: auto; }
+.grain-full__body p { line-height: 1.9; }
+.grain-full.punchy .grain-full__body p { font-size: clamp(17px,1.3vw,19px); line-height: 1.75; }
+.grain-full__title { min-width: 0; overflow-wrap: anywhere; }
+.prose { max-width: 70ch; overflow-wrap: anywhere; }
+html:not(.hc) .guide__head { background: linear-gradient(145deg,#243f3b,#172f37); }
+html:not(.hc) .guide__body { background: #f8f6ef; }
+html:not(.hc) .guide__form button { background: #426650; color: #fff; }
+.guide__head p { font-size: 13px; line-height: 1.6; }
+.guide__body .msg { overflow-wrap: anywhere; }
+.guide__form input { font-size: 16px; }
+.a11y__btn { min-width: 38px; min-height: 38px; }
+.btn, .oracle__btn, .cupola__path, .chip, .seg button { min-height: 44px; }
+.btn:disabled, button:disabled { cursor: not-allowed; }
+html:not(.hc) .footer-brand p, html:not(.hc) .footer-bottom { color: #b6c5ce; }
+html { scroll-padding-top: 110px; }
+@media (max-width: 640px) {
+  html { scroll-padding-top: 150px; }
+  .container { width: calc(100% - 32px); }
+  .section { padding-block: 56px; }
+  .hero__cta { display: grid; grid-template-columns: minmax(0,1fr); }
+  .hero__cta .btn { width: 100%; white-space: normal; text-align: center; }
+  .hero__figure { min-height: 0; padding-block: 20px 35px; }
+  .figure { max-width: 340px; }
+  .grain-full { padding: 23px 19px; }
+  .grain-full__head { gap: 10px; }
+  .wizard__summary dl { grid-template-columns: 1fr; gap: 5px; }
+  .wizard__summary dd { margin-bottom: 12px; overflow-wrap: anywhere; }
+  .guide { max-width: calc(100vw - 24px); max-height: 75vh; max-height: 75dvh; }
+  .a11y { flex-wrap: wrap; }
+  .a11y__btn { min-width: 36px; min-height: 36px; }
+}
+@media (hover: none) {
+  .card:hover, .pillar:hover, .pathcard:hover, .btn:hover { transform: none; }
+}
+html.reduce-motion { scroll-behavior: auto; }
+html.reduce-motion .wizard__step.active { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .wizard__step.active { animation: none; }
+}
+
+
+/* ---------- Обитель Исцеления: отдельный спокойный вход ---------- */
+.healing-hero { padding-block: clamp(48px, 7vw, 96px); }
+html:not(.hc) .healing-hero {
+  background: radial-gradient(ellipse at 83% 30%, #395b4e 0%, transparent 55%),
+              linear-gradient(135deg, #203d39, #162c30 70%, #142629);
+}
+.healing-hero__layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr); align-items: center; gap: clamp(28px, 5vw, 76px); }
+.healing-hero h1 { max-width: 15ch; font-size: clamp(36px, 5.3vw, 70px); }
+.healing-hero__copy > p { color: #e0e9df; line-height: 1.75; }
+.healing-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.healing-hero__actions .btn { white-space: normal; text-align: center; }
+.healing-btn { color: #233a30; background: #f3dfb9; border: 1px solid #f3dfb9; }
+.healing-btn:hover { background: #fff2d9; }
+.healing-btn--outline { color: #fff8e9; background: transparent; border: 1px solid #afc3b4; }
+.healing-btn--outline:hover { background: rgba(255,255,255,.1); }
+.healing-hero .healing-hero__caption { font-size: .9rem; line-height: 1.65; }
+.healing-hero__caption a { color: #ffe4b0; text-decoration: underline; text-underline-offset: 3px; }
+.healing-hero__panel { border: 1px solid rgba(230, 235, 213, .35); background: rgba(10,28,24,.34); border-radius: var(--radius-lg); padding: clamp(22px, 3vw, 36px); min-width: 0; }
+.healing-lantern { color: #edc991; width: 132px; margin: 0 auto 14px; }
+.healing-lantern svg { width: 100%; height: auto; display: block; }
+.healing-hero__panel h2 { color: #fff6e4; font: 400 clamp(23px, 2.4vw, 31px)/1.2 var(--serif); text-align: center; margin: 0 0 20px; }
+.healing-availability { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+.healing-availability li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; padding-block: 12px; border-top: 1px solid rgba(230,235,213,.22); color: #f3f7ee; font-size: .95rem; }
+.healing-availability strong { color: #f5dfb6; font-size: .85rem; }
+.healing-urgent { border: 1px solid #c49d69; }
+.healing-urgent h2 { margin: 0 0 8px; }
+.healing-urgent a { text-decoration: underline; text-underline-offset: 3px; }
+.healing-content { gap: clamp(24px, 4vw, 52px); }
+.healing-content > * { min-width: 0; }
+.healing-draft { padding: clamp(22px, 3.5vw, 36px); }
+html:not(.hc) .healing-draft { background: #fffef9; border-color: #c9d2c1; box-shadow: var(--shadow-md); }
+.healing-save { background: #365b47; color: #fff; border: 1px solid #365b47; }
+.healing-save:hover { background: #274636; }
+.healing-page #zayavka, .healing-page #waiting, .healing-page #connect-h { scroll-margin-top: 12px; }
+.healing-planned { display: block; margin-top: 12px; font-size: .85rem; font-weight: 600; color: var(--muted); }
+.healing-channels .pillar { height: 100%; }
+html.hc .healing-hero__panel { border: 2px solid #fff; background: #000; }
+html.hc .healing-hero__panel h2, html.hc .healing-availability strong, html.hc .healing-availability li, html.hc .healing-hero__copy > p, html.hc .healing-hero__caption a { color: #fff; }
+html.hc .healing-btn, html.hc .healing-btn--outline { color: #fff; background: #000; border: 2px solid #fff; }
+html.hc .healing-save { background: #000; border-color: #000; color: #fff; }
+@media (max-width: 800px) {
+  .healing-hero__layout { grid-template-columns: minmax(0, 1fr); }
+  .healing-hero h1 { max-width: 20ch; }
+}
+@media (max-width: 480px) {
+  .healing-hero__actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .healing-hero__actions .btn { width: 100%; }
+}

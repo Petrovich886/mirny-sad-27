@@ -23,10 +23,10 @@
     if (!body) return;
     var original = Array.prototype.slice.call(body.querySelectorAll('p'));
     original.forEach(function (p) {
-      p.setAttribute('data-monolith', '');
       if (p.textContent.length < 260) return; // короткие абзацы не режем
       var sentences = splitSentences(p.textContent);
-      if (sentences.length < 2) return;
+      if (sentences.length < 2 || sentences.join(' ').replace(/\s+/g, '') !== p.textContent.replace(/\s+/g, '')) return;
+      p.setAttribute('data-monolith', '');
       var frag = document.createDocumentFragment();
       // группируем по 1–2 предложения для спокойного ритма
       for (var i = 0; i < sentences.length; i += 2) {
@@ -74,7 +74,7 @@
     jump.addEventListener('change', function () {
       var target = document.getElementById('grain-' + jump.value);
       if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        target.scrollIntoView({ behavior: document.documentElement.classList.contains('reduce-motion') || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
         target.setAttribute('tabindex', '-1');
         target.focus({ preventScroll: true });
       }
