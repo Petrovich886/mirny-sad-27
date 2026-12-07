@@ -312,10 +312,10 @@
         return osc;
       });
 
-      // очень медленное «дыхание» громкости
+      // «дыхание» громкости в унисон со светом (7 секунд — один вдох-выдох)
       lfo = ctx.createOscillator();
       lfo.type = 'sine';
-      lfo.frequency.value = 1 / 14; // 14 секунд
+      lfo.frequency.value = 1 / 7; // 7 секунд, синхронно с мерцанием света
       lfoGain = ctx.createGain();
       lfoGain.gain.value = 0.18;
       lfo.connect(lfoGain);

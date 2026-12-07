@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="emb-t emb-d">
+  <title id="emb-t">Эмблема-Маяк Мирного Сада</title>
+  <desc id="emb-d">Планета Земля в цветущем саду, бережно обнятая крыльями Ангела-Спасителя. Линии белые, нежно-зелёные и голубые — союз Духа, Природы и Цифры.</desc>
+  <defs>
+    <radialGradient id="emb-sky" cx="50%" cy="38%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#eaf6f1"/>
+      <stop offset="100%" stop-color="#cfe6f5"/>
+    </radialGradient>
+    <linearGradient id="emb-wing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset="100%" stop-color="#9fd3c0" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="emb-earth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bfe3d2"/>
+      <stop offset="100%" stop-color="#7fb2d9"/>
+    </linearGradient>
+    <linearGradient id="emb-ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#8fae8a"/>
+      <stop offset="100%" stop-color="#7fb2d9"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="200" cy="200" r="190" fill="url(#emb-sky)"/>
+  <circle cx="200" cy="200" r="190" fill="none" stroke="url(#emb-ring)" stroke-width="2"/>
+  <circle cx="200" cy="200" r="174" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="1" stroke-dasharray="2 7"/>
+
+  <!-- крылья Ангела-Спасителя -->
+  <g opacity=".85">
+    <path d="M186 172 C 132 150, 88 190, 66 268 C 98 236, 128 224, 152 232 C 130 262, 122 296, 128 330 C 150 280, 170 248, 184 222 Z" fill="url(#emb-wing)"/>
+    <path d="M214 172 C 268 150, 312 190, 334 268 C 302 236, 272 224, 248 232 C 270 262, 278 296, 272 330 C 250 280, 230 248, 216 222 Z" fill="url(#emb-wing)"/>
+  </g>
+
+  <!-- планета -->
+  <circle cx="200" cy="216" r="104" fill="url(#emb-earth)" opacity=".9"/>
+  <circle cx="200" cy="216" r="104" fill="none" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.4"/>
+
+  <!-- сад на планете -->
+  <g>
+    <path d="M104 258 C 140 226, 172 238, 200 230 C 228 238, 260 226, 296 258 L296 300 C 264 316, 236 310, 200 316 C 164 310, 136 316, 104 300 Z" fill="#eef8f2" opacity=".92"/>
+    <path d="M104 280 C 140 258, 172 268, 200 262 C 228 268, 260 258, 296 280 L296 304 C 264 318, 236 312, 200 318 C 164 312, 136 318, 104 304 Z" fill="#cfe9db" opacity=".9"/>
+
+    <!-- озеро -->
+    <path d="M150 292 q 20 -8 40 0 t 40 0" stroke="#6fa7cf" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M160 300 q 16 -6 32 0 t 32 0" stroke="#6fa7cf" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/>
+
+    <!-- дерево -->
+    <path d="M236 276 v-20" stroke="#a9671f" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="236" cy="250" r="13" fill="#8fae8a"/>
+    <circle cx="228" cy="256" r="9" fill="#9fbe98"/>
+    <circle cx="244" cy="256" r="10" fill="#7fa078"/>
+
+    <!-- дом -->
+    <path d="M158 278 v-14 l12 -10 l12 10 v14 Z" fill="#fff7e6" stroke="#d99a3f" stroke-width="1.4"/>
+    <path d="M164 278 v-8 h6 v8" fill="#d99a3f" opacity=".7"/>
+
+    <!-- цветы -->
+    <circle cx="186" cy="286" r="2.2" fill="#e7b46a"/>
+    <circle cx="196" cy="282" r="1.8" fill="#e7b46a"/>
+    <circle cx="206" cy="288" r="2" fill="#e7b46a"/>
+  </g>
+
+  <!-- свет и цифровые линии -->
+  <circle cx="200" cy="196" r="50" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.6" stroke-dasharray="1 6"/>
+  <g stroke="#7fb2d9" stroke-width="1.3" fill="none" opacity=".7">
+    <path d="M200 142 v-14 M200 330 v-14 M126 196 h-14 M288 196 h14"/>
+  </g>
+  <circle cx="200" cy="196" r="5" fill="#ffe4b0"/>
+</svg>
